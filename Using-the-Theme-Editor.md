@@ -311,3 +311,21 @@ If the "scaleThumb" boolean parameter is set to true, the thumb will increase in
 # Vertical Scrollbar
 
 Add a VScrollbar to the preview pane. This widget is very similar to an HScrollbar. Select the "hscrollbar" theme and click "Duplicate", then rename the new theme to "vscrollbar". Rename the "leftbutton" to "upbutton" and the "rightbutton" to "downbutton".
+
+![](https://github.com/MatthiasMann/TWLThemeEditor/blob/master/wiki/vscrollbar/widget-vscrollbar1.png)
+
+Obviously the buttons are too narrow and too tall. Duplicate "hscrollbar.button" and name it "vscrollbar.button". The "box" area is 42x34 and "hscrollbar.button" used "Size overwrite horizontal" set to 26, so the HScrollbar button sizes are 26x34. The VScrollbar button sizes should be 34x26. For the "vscrollbar.button" theme, set the size overwrite for horizontal to 26 and vertical to 34. Next, change the background of the three themes under "vscrollbar" to use "vscrollbar.button":
+
+![](https://github.com/MatthiasMann/TWLThemeEditor/blob/master/wiki/vscrollbar/widget-vscrollbar2.png)
+
+The last thing to do is fix the thumb overlay. Duplicate "hscrollbar.thumb.overlay", name it "vscrollbar.thumb.overlay", and set the bounds:
+
+![](https://github.com/MatthiasMann/TWLThemeEditor/blob/master/wiki/vscrollbar/vscrollbar-thumb-params.png)
+
+Change the bakground of the "thumb" theme under "vscrollbar" to "vscrollbar.thumb.overlay":
+
+![](https://github.com/MatthiasMann/TWLThemeEditor/blob/master/wiki/vscrollbar/widget-vscrollbar3.png)
+
+# Scrollpane
+
+Add a TextArea to the preview pane. Note in the widget pane that the TextArea is in a Scrollpane. Create the necessary themes for the scroll pane and also a "hasDragButton" boolean parameter:
