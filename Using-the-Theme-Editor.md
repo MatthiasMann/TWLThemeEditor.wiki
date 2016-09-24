@@ -131,3 +131,19 @@ Click the "plus" button again and choose "Create a new alias node". For the "Ref
 Click the "Duplicate" button in the toolbar under the XML viewer, then click the newly duplicated alias node. Set the "Condition" to "If" and type "pressed" in the condition text box. Next, check "Inset" and set "T" (top) and "L" (left) to 2 and "B" (bottom) and "R" (right) to -2. This will shift the image down and to the right 2 pixels.
 
 The XML viewer will now look like this:
+
+![](https://github.com/MatthiasMann/TWLThemeEditor/blob/master/wiki/composed.png)
+
+Go back to the "button" theme's "background" parameter and change the "Image reference" to "button.background". Now when the button is clicked in the preview pane, the button's background will shift down and to the right 2 pixels. This happens because the Button widget sets its "pressed" animation state to true when the mouse is pressed. The "button.background" select then chooses which background to use based on the "pressed" condition.
+
+# Conditional font parameters
+
+The button's text should also look like it is pressed when the mouse is down. Select the "normal" font definition node and click the "Duplicate" button in the toolbar under the XML viewer. Change the name to "button.font". Click the "plus" button and choose "Add a new font parameter". Set the condition to "pressed" and set both "Offset X" and "Offset Y" to 2.
+
+Select the "button" theme, click the "plus" button, and choose "Create a new font parameter". Change the name to "font" and set the "Font reference" to "button.font". The button text will now move down and to the right 2 pixels when the button is pressed.
+
+# Composite backgrounds
+
+The image for the "box" area is white. This allows it to be tinted any color using the "Tint color" parameter for the area. The "box" image is just a border, the center is transparent. The idea is to use a separate image for the center, which can be tinted differently from the border.
+
+Click the "box" theme, then the "Duplicate" button in the toolbar under the XML viewer. Change the name to "box bg" and change the "Rect" and split positions to:
