@@ -264,7 +264,7 @@ A selection background can also be specified. Under the PNG image node, add a ne
 
 A widget often has many images. Specifying the area under the PNG image node and then specifying it again under the theme is tedious. A wildcard can be used in the image parameter to make this easier, though understanding what is going on can be a bit tricky at first.
 
-Under the "editfield" theme, delete the "background", "cursor", and "selection" image parameters. Add a new image parameter. Delete the text in the name so it is blank. Set the "Image reference" to "editfield.*". Note that the preview pane shows the EditField still successfully finds the "editfield.background", "editfield.cursor", and "editfield.selection" images.
+Under the "editfield" theme, delete the "background", "cursor", and "selection" image parameters. Add a new image parameter. Delete the text in the name so it is blank. Set the "Image reference" to `"editfield.*"`. Note that the preview pane shows the EditField still successfully finds the "editfield.background", "editfield.cursor", and "editfield.selection" images.
 
 When the EditField widget needs an image, it looks at its image parameters. If it finds one that matches, it uses the matching parameter's image reference to find the image. Otherwise, if an image parameter has a wildcard, it takes the image parameter name (if any) plus the image reference with the "*" replaced by the name of the image it is looking for. It then uses the result as the image reference.
 
