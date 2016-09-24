@@ -17,3 +17,4 @@ To get started in a new theme, run the Theme Editor and create a new project by 
 
 # Theme defaults
 The XML theme file is loaded in the XML viewer, which is the upper left pane of the Theme Editor:
+![](https://github.com/MatthiasMann/TWLThemeEditor/blob/master/wiki/defaults.gif)
