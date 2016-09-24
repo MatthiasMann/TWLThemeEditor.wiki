@@ -198,7 +198,7 @@ Add a new grid node under the PNG image node. Name it "checkbox.background". Set
 
 Add four area nodes:
 
-IMG
+![](https://github.com/MatthiasMann/TWLThemeEditor/blob/master/wiki/checkbox-grid.png)
 
 Set the bounds of the areas to:
 * 1,1,12,12
