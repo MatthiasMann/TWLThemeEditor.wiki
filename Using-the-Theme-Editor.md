@@ -245,3 +245,31 @@ Under the PNG image node, add a new alias node named "editfield.background" and 
 Now create another theme under the "editfield" theme named "renderer". This is needed because internally the EditField uses a child widget to render the text so that the text can be clipped if it is longer than the EditField. Because the "renderer" theme is used to render the text, it determines the font that is used, not the "editfield" theme.
 
 Add an EditField to the preview pane. Click in it and type some text. Its width can also be set so the text is not clipped:
+
+![](https://github.com/MatthiasMann/TWLThemeEditor/blob/master/wiki/widgets-editfield.png)
+
+Click and drag to select some text. The text turns blue because the "normal" font definition has an "IF textSelection" parameter set to blue.
+
+The EditField would look better with a cursor. Under the PNG image node, add a new area node named "white". Select any single, solid white pixel, eg:
+
+![](https://github.com/MatthiasMann/TWLThemeEditor/blob/master/wiki/widgets-cursor.png)
+
+This area can be very useful. Create a new alias node named "editfield.cursor", set it to "white", and tint it a bright blue color. Now add an image parameter named "cursor" to the "editfield" and set it to "editfield.cursor". A blue cursor will appear in the preview pane.
+
+A selection background can also be specified. Under the PNG image node, add a new alias node named "editfield.selection", set it to "white", and tint it a blue color. Set the "A" (alpha) to 128 (50% opacity).
+
+![](https://github.com/MatthiasMann/TWLThemeEditor/blob/master/wiki/widgets-editfield2.png)
+
+# Wildcard images
+
+A widget often has many images. Specifying the area under the PNG image node and then specifying it again under the theme is tedious. A wildcard can be used in the image parameter to make this easier, though understanding what is going on can be a bit tricky at first.
+
+Under the "editfield" theme, delete the "background", "cursor", and "selection" image parameters. Add a new image parameter. Delete the text in the name so it is blank. Set the "Image reference" to "editfield.*". Note that the preview pane shows the EditField still successfully finds the "editfield.background", "editfield.cursor", and "editfield.selection" images.
+
+When the EditField widget needs an image, it looks at its image parameters. If it finds one that matches, it uses the matching parameter's image reference to find the image. Otherwise, if an image parameter has a wildcard, it takes the image parameter name (if any) plus the image reference with the "*" replaced by the name of the image it is looking for. It then uses the result as the image reference.
+
+For example, the widget needs an image named "background". It looks for an image parameter named "background". If it were to find one, it would use its image reference to find the image. Instead, it finds an image parameter with a name of "" and an image reference of "editfield.*". Since the image parameter name is blank, it isn't used. The widget replaces the "*" with "background" and uses the resulting "editfield.background" as the image reference to find the image.
+
+A common problem occurs if the image parameter is given a name. In the previous example, if the image parameter with the wildcard was named "images", then the resulting image reference would have been "images.editfield.background".
+
+When using an image reference without a wildcard, if the image cannot be found, the Theme Editor will highlight the node in the XML viewer in red. When using a wildcard, this can't be done since the wildcard can match any number of images. What a wildcard matches can be seen by clicking the "jump" button next to the image reference field:
