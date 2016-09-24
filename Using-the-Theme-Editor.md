@@ -42,19 +42,19 @@ The last node in the XML viewer is named "label". This is where things begin to 
 
 The Theme Editor has the ability to render a GUI, allowing the theme to be visualized as it is built. Click Widgets -> Built-in Widgets -> Label. A Label widget will appear in the preview pane, which is the black pane in lower center of the Theme Editor:
 
-IMG
+![](https://github.com/MatthiasMann/TWLThemeEditor/blob/master/wiki/widget-label.gif)
 
 To prove this Label is using the theme, go ahead and change the font color for the "normal" font definition. The Label widget will change in real time.
 
 Widgets are shown in the widget pane, which is in the upper right of the Theme Editor. The widget's name is colored red when the theme cannot be found. The name is colored orange when the theme is found, but some theme parameters could not be found. Hover the mouse over than name to see which parameters are missing:
 
-IMG
+![](https://github.com/MatthiasMann/TWLThemeEditor/blob/master/wiki/theme-warnings.png)
 
 Note that because the "-defaults" theme provides defaults for many parameters (such as "background"), those parameters won't show up in the list of parameters that could not be found.
 
 Widgets in the preview pane can be inspected by selecting them in the widget pane. Alternatively, the magnifying glass icon can be dragged and dropped on a widget in the preview pane. The chosen widget's properties are shown in the widget property pane, which is in the bottom right of the Theme Editor:
 
-IMG
+![](https://github.com/MatthiasMann/TWLThemeEditor/blob/master/wiki/widget-properties.gif)
 
 This shows everything about the widget: what theme is applied, the text the widget uses, etc. The properties can be modified to see how the theme reacts.
 
