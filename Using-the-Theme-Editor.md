@@ -147,3 +147,49 @@ Select the "button" theme, click the "plus" button, and choose "Create a new fon
 The image for the "box" area is white. This allows it to be tinted any color using the "Tint color" parameter for the area. The "box" image is just a border, the center is transparent. The idea is to use a separate image for the center, which can be tinted differently from the border.
 
 Click the "box" theme, then the "Duplicate" button in the toolbar under the XML viewer. Change the name to "box bg" and change the "Rect" and split positions to:
+
+![](https://github.com/MatthiasMann/TWLThemeEditor/blob/master/wiki/boxbg-params.png)
+
+Also check "Border" and set all four border values to 2.
+
+Click the image in the XML viewer, click the "plus" button, and choose "Create a new composed node". Change the name to "panel-blue". Click the "plus" button, choose "Create a new alias node", and set the "Ref" to "box bg". Adjust the "Tint color" to some shade of blue.
+
+Click the "plus" button, choose "Create a new alias node", and set the "Ref" to "box". Adjust the "Tint color" to some shade of green.
+
+Now go to the "button.background" select node and change the "Ref" for both aliases to "panel-blue". This will use the composed node for the button background image:
+
+![](https://github.com/MatthiasMann/TWLThemeEditor/blob/master/wiki/widget-button5.png)
+
+Select the "panel-blue" composed node and click the "Duplicate" button in the toolbar under the XML viewer. Change the name to "panel-red". Change the tint color of the first alias to some shade of red.
+
+Select the "button.background" select node and add an alias node. Set the "Ref" to "panel-red" and change the condition to "hover". Under a select node, the child without a condition must always be last, so use the "Up" button on the toolbar under the XML viewer to move the alias up one.
+
+Now when the mouse is over a button, the "panel-red" composed node will be used.
+
+# Widget
+
+The Widget class is the base class for all TWL widgets. It can also be used on its own. It can be used as an invisible container for other widgets. It can also be given a theme for a more decorative container.
+
+Create a new theme under the root and name it "panel". Add an image parameter to it named "background" and set the "Image reference" to "panel-blue".
+
+Add a Widget to the preview pane by clicking Widgets -> Built-in Widgets -> Widget. Change the theme in the widget property pane to "panel". Set the widget's width and height so it can be seen:
+
+![](https://github.com/MatthiasMann/TWLThemeEditor/blob/master/wiki/widgets-panel.png)
+
+# ToggleButton
+
+Create a new theme under the root named "togglebutton". Set "Base theme reference" to "button". Add a ToggleButton widget to the preview pane by clicking Widgets -> Built-in Widgets -> ToggleButton.
+
+A ToggleButton is just like a Button except it has a "selected" state to indicate that it is stuck down. The states can be seen in the widget properties pane. By inheriting from the "button" theme, the ToggleButton will look just like a Button. It just needs a little work to make it look stuck down when it has the "selected" state.
+
+Go to the "button.background" select node and select the "IF(pressed)" child node. Change the condition to "pressed|selected". This will cause the condition to be met if the widget has either "pressed" or "selected". This will not affect a Button widget, since it doesn't have a "selected" state.
+
+Go to the "button.font" font definition and change the "pressed" condition to "pressed|selected".
+
+Now the ToggleButton in the preview pane can be clicked and will stay stuck down.
+
+# Checkbox
+
+TWL doesn't have a notion of a checkbox. The ToggleButton is identical in every way, it just looks different. Since TWL allows the looks to be completely customized, it is easy to make a ToggleButton look like a checkbox.
+
+Add a new grid node under the PNG image node. Name it "checkbox.background". Set the weights this way:
