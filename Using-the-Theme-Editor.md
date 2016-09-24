@@ -17,10 +17,14 @@ To get started in a new theme, run the Theme Editor and create a new project by 
 
 # Theme defaults
 The XML theme file is loaded in the XML viewer, which is the upper left pane of the Theme Editor:
+
 ![](https://github.com/MatthiasMann/TWLThemeEditor/blob/master/wiki/defaults.gif)
 The first node is named "normal" and is of type "fontDef", which is a font definition. When selected, its parameters are shown in the parameters pane, which is below the XML viewer:
+
 ![](https://github.com/MatthiasMann/TWLThemeEditor/blob/master/wiki/defaults-font.gif)
+
 The name is an identifier that can be used to reference the font definition in other parts of the theme. It is named "normal" because this font definition is for regular text on a widget. The font file name is that of the file automatically created with the new project. The font color is self explanatory.
 
 Under the "normal" font definition is a number of "fontParam" nodes. These specify a condition and a font color:
+
 ![](https://github.com/MatthiasMann/TWLThemeEditor/blob/master/wiki/defaults-fontparam.png)
