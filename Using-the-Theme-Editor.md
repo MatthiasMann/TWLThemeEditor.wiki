@@ -1,6 +1,5 @@
-
 # TWL themes
-TWL stands for Themeable Widget Toolkit. TWL comes with many useful widgets and new widgets are easily created. It has a powerful framework for applying customizable themes to widgets. A theme customizes everything that is drawn for a widget. Creating themes is fundamental to making use of TWL in an application.
+TWL stands for Themeable Widget Toolkit. TWL comes with many useful widgets and new widgets are easily created. It has a powerful framework for applying customizable themes to widgets. A theme customizes everything that is drawn for a widget. Creating themes is fundamental to makiing use of TWL in an application.
 
 Contrary to most GUI toolkits, with TWL it is easiest to start by create a new theme from scratch. As each new widget is used in the GUI that is being built, that widget's theme will be created. While TWL has premade themes, making use of them requires thorough knowledge of how themes work. Also, premade themes typically contain many widgets that an application does not make use of. Beginning TWL by attempting to edit a large, complex theme is quite daunting.
 
@@ -33,7 +32,7 @@ Under the "normal" font definition is a number of "fontParam" nodes. These speci
 
 The condition is simply a string that can be set on a widget. The theme can change based on the condition strings. In this case, the font color will change to red if the "error" condition is set on the widget.
 
-Under the "normal" font definition is an node titled "<inputMapDef>", which is an input map definition. This is used to map inputs such as ctrl+C to commands such as "copy". The Theme Editor shows its type as "Unknown", meaning that editing this element is currently not supported. The curious can open the theme XML file in a text editor to see the default input map, otherwise just ignore it for now.
+Under the "normal" font definition is an node titled `"<inputMapDef>"`, which is an input map definition. This is used to map inputs such as ctrl+C to commands such as "copy". The Theme Editor shows its type as "Unknown", meaning that editing this element is currently not supported. The curious can open the theme XML file in a text editor to see the default input map, otherwise just ignore it for now.
 
 Next, there is a theme node named "-defaults". Themes can inherit from other themes, and the "-defaults" theme is intended to provide defaults for many common theme parameters. A common TWL convetion is to start theme names with "-" if they are "abstract" (intended to be extended and not used directly). Click each node to see its values. Most nodes are not very interesting at this point, but do notice that the "font" node has a value of "normal". This references the font definition described above.
 
@@ -269,7 +268,7 @@ Under the "editfield" theme, delete the "background", "cursor", and "selection" 
 
 When the EditField widget needs an image, it looks at its image parameters. If it finds one that matches, it uses the matching parameter's image reference to find the image. Otherwise, if an image parameter has a wildcard, it takes the image parameter name (if any) plus the image reference with the "*" replaced by the name of the image it is looking for. It then uses the result as the image reference.
 
-For example, the widget needs an image named "background". It looks for an image parameter named "background". If it were to find one, it would use its image reference to find the image. Instead, it finds an image parameter with a name of "" and an image reference of "editfield.*". Since the image parameter name is blank, it isn't used. The widget replaces the "*" with "background" and uses the resulting "editfield.background" as the image reference to find the image.
+For example, the widget needs an image named "background". It looks for an image parameter named "background". If it were to find one, it would use its image reference to find the image. Instead, it finds an image parameter with a name of "" and an image reference of `"editfield.*"`. Since the image parameter name is blank, it isn't used. The widget replaces the `"*"` with "background" and uses the resulting "editfield.background" as the image reference to find the image.
 
 A common problem occurs if the image parameter is given a name. In the previous example, if the image parameter with the wildcard was named "images", then the resulting image reference would have been "images.editfield.background".
 
