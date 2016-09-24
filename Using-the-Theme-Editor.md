@@ -355,3 +355,23 @@ Add a "parameter map" parameter named "images" to the "textarea" theme. Images c
 # ListBox
 
 Add a ListBox to the preview pane. Create a new theme named "listbox". Add an image parameter named "background" and set it to "panel-blue". Under "listbox", creeate a new theme named "display" and have it inherit from "label". The "display" theme determines how the items in the ListBox are drawn:
+
+![](https://github.com/MatthiasMann/TWLThemeEditor/blob/master/wiki/listbox/widget-listbox1.png)
+
+To fix the text from being drawn too close to the edge, add a border parameter named "border" to the "listbox" theme. Set the border to 5,10,5,10.
+
+Add a theme named "vscrollbar" to the "listbox" theme and set it to "vscrollbar". This will be used if the items in the list require vertical scrolling. The ListBox is automatically sized to be tall enough to fit all the elements. Add an integer parameter named "maxHeight" to "listbox" and set it to 150. Click the "Adjust Size" button to have the ListBox relayout with the new setting:
+
+![](https://github.com/MatthiasMann/TWLThemeEditor/blob/master/wiki/listbox/widget-listbox2.png)
+
+The "display" theme gets the "selected" state when an item is selected. Select the PNG image and add an alias node named "listbox.display.background". Set the "Ref" to "white". Set the "Condition" to "If" and enter "selected" in the condition text box. Check "Tint" and choose an appropriately hideous green color. Finally, add an image parameter named "background" to the "display" theme and set it to "listbox.display.background". The ListBox will now show the selected item:
+
+![](https://github.com/MatthiasMann/TWLThemeEditor/blob/master/wiki/listbox/widget-listbox3.png)
+
+This shows how to use a solid color for selection. Of course, any image could have been used for the selected item background.
+
+If desired, the "display" theme can be given a border parameter so the text is not so close to the left edge of the selection.
+
+# Combobox
+
+Add a ComboBox to the preview pane. Create a new theme named "combobox" and have it inherit from "panel". Under "combobox", create a new theme named "display" and have it inherit from "label". Also under "combobox", create a new theme named "display" and have it inherit from "button". The ComboBox should now be visible:
