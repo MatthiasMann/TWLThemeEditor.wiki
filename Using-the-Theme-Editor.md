@@ -397,3 +397,27 @@ Now add an images node to the "button" theme under "combobox" and name it "overl
 # Focus Rectangle
 
 Most GUIs have use a dotted rectangle to indicate when a widget has keyboard focus. Implementing this in TWL is slightly more advanced than what has been done so far. Begin by creating a grid node named "dotted box" under the PNG image. The grid will have 3 columns and 3 rows. Add an area for each cell, except for the center add an alias set to "none":
+
+![](https://github.com/MatthiasMann/TWLThemeEditor/blob/master/wiki/focusrectangle/focus-theme.png)
+
+Set the bounds of each area to match this image:
+
+![](https://github.com/MatthiasMann/TWLThemeEditor/blob/master/wiki/focusrectangle/focus-grid.png)
+
+Row 0, column 1 and row 2, column 1 should both be set to "Repeat horizontal". Row 1, column 0 and row 1, column 2 should both be set to "Repeat vertical".
+
+Next, set the "Inset" of the "dotted box" to 6,6,6,6.
+
+Create a new select node named "focus-rectangle" under PNG image. Add an alias node to it set to "none". This will be the default state, which is always last. Add an alias node set to "dotted box" and set the condition to "IF" and the condition text to "keyboardFocus". Move the node up one so it is not last.
+
+Select the "button" theme and add an image parameter named "overlay". Set it to "focus-rectangle". Add a Button to the preview and click it with the mouse to give it focus. The result:
+
+![](https://github.com/MatthiasMann/TWLThemeEditor/blob/master/wiki/focusrectangle/widget-focus-button.png)
+
+Note that because the only widget in the preview is the Button, it isn't possible to unfocus the Button unless the menu Widgets -> Recreate Widgets is clicked.
+
+When the button is clicked, it moves down and to the right 2 pixels, but the focus rectangle does not. To fix this, select the "IF(keyboardFocus)" alias under "focus-rectangle" and click "Duplicate". Change the condition for the first alias to "keyboardFocus+pressed". This will match when both states are true. It must be before the alias with condition "keyboardFocus", because the first image that matches will be used. Now set the "Inset" to 2,2,-2,-2. Now when the button is pressed, the focus rectangle will move down and to the right 2 pixels.
+
+ TODO - allow wildcard?
+ TODO - show how to open theme editor theme
+ TODO - mentioned using multiple of same PNG and empty image for organization
