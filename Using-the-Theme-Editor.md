@@ -279,3 +279,35 @@ When using an image reference without a wildcard, if the image cannot be found, 
 # Horizontal Scrollbar
 
 Add an HScrollbar to the preview pane. The widget pane shows that the widget uses a theme named "hscrollbar", with three themes under that named "leftbutton", "rightbutton", and "thumb". Create these themes:
+
+![](https://github.com/MatthiasMann/TWLThemeEditor/blob/master/wiki/hscrollbar/hscrollbar-themes.png)
+
+The "hscrollbar" theme in the widget pane changes from red to orange. Hover over the theme to see what is missing:
+
+![](https://github.com/MatthiasMann/TWLThemeEditor/blob/master/wiki/hscrollbar/hscrollbar-missing.png)
+
+Add a boolean parameter named "scaleThumb" to the "hscrollbar" theme . The "hscrollbar" theme in the widget pane is now black, indicating that all the theme parameters it needs have been found. However, nothing is drawn in the preview pane because the themes that make up the HScrollbar inherit from "-defaults", which provides a "background" image parameter set to "none".
+
+Add an image parameter named "background" to all four themes. For "hscrollbar" set the background to "box". For the others, set the background to "panel-blue". In the widget property pane, increase the width of the HScrollbar so the thumb button can be dragged. The widget is now visible and can be manipulated with the mouse:
+
+![](https://github.com/MatthiasMann/TWLThemeEditor/blob/master/wiki/hscrollbar/widget-hscrollbar.png)
+
+It would be nice if the HScrollbar button had a different image when pressed with the mouse. This is the same behavior as "button.background", but without the "Inset" that shifts the button when pressed. Select "button.background" and click the "Duplicate" button in the toolbar under the XML viewer. Name the new select "hscrollbar.button". Change the "pressed|selected" condition to just "pressed" and uncheck "Inset". Now change the "leftbutton", "rightbutton", and "thumb" backgrounds to use "hscrollbar.button". These three buttons will now turn red when the mouse is over or pressed on them.
+
+The size of the buttons is determined by their background image. The "panel-blue" composed node is made using the "box" area, which is 42x34. This is the minimum size the HScrollbar buttons will size to. To make them smaller, select "hscrollbar.button", check "Size overwrite horizontal", and set it to 26:
+
+![](https://github.com/MatthiasMann/TWLThemeEditor/blob/master/wiki/hscrollbar/widget-hscrollbar2.png)
+
+Maybe the "thumb" button could look better. Select the PNG image and add an area node named "hscrollbar.thumb.overlay". Check "Centered" and set the area bounds like this:
+
+![](https://github.com/MatthiasMann/TWLThemeEditor/blob/master/wiki/hscrollbar/hscrollbar-thumb-params.png)
+
+Now add an images node to the "thumb" theme and name it "overlay". The result:
+
+![](https://github.com/MatthiasMann/TWLThemeEditor/blob/master/wiki/hscrollbar/widget-hscrollbar3.png)
+
+If the "scaleThumb" boolean parameter is set to true, the thumb will increase in size as appropriate for the scrollbar's width, minValue, maxValue, and pageSize.
+
+# Vertical Scrollbar
+
+Add a VScrollbar to the preview pane. This widget is very similar to an HScrollbar. Select the "hscrollbar" theme and click "Duplicate", then rename the new theme to "vscrollbar". Rename the "leftbutton" to "upbutton" and the "rightbutton" to "downbutton".
