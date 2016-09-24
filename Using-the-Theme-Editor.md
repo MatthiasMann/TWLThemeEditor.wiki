@@ -1,3 +1,4 @@
+
 # TWL themes
 TWL stands for Themeable Widget Toolkit. TWL comes with many useful widgets and new widgets are easily created. It has a powerful framework for applying customizable themes to widgets. A theme customizes everything that is drawn for a widget. Creating themes is fundamental to making use of TWL in an application.
 
@@ -418,6 +419,6 @@ Note that because the only widget in the preview is the Button, it isn't possibl
 
 When the button is clicked, it moves down and to the right 2 pixels, but the focus rectangle does not. To fix this, select the "IF(keyboardFocus)" alias under "focus-rectangle" and click "Duplicate". Change the condition for the first alias to "keyboardFocus+pressed". This will match when both states are true. It must be before the alias with condition "keyboardFocus", because the first image that matches will be used. Now set the "Inset" to 2,2,-2,-2. Now when the button is pressed, the focus rectangle will move down and to the right 2 pixels.
 
- TODO - allow wildcard?
- TODO - show how to open theme editor theme
- TODO - mentioned using multiple of same PNG and empty image for organization
+*  TODO - allow wildcard?
+*  TODO - show how to open theme editor theme
+*  TODO - mentioned using multiple of same PNG and empty image for organization
