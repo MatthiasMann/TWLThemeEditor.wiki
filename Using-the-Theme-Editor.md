@@ -198,13 +198,13 @@ Add a new grid node under the PNG image node. Name it "checkbox.background". Set
 
 Add four area nodes:
 
-
+IMG
 
 Set the bounds of the areas to:
-1,1,12,12
-31,1,12,12
-1,23,12,12
-31,23,12,12
+* 1,1,12,12
+* 31,1,12,12
+* 1,23,12,12
+* 31,23,12,12
 
 This maps the grid to the four corners of the border used earlier for buttons.
 
