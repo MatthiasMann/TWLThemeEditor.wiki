@@ -1,3 +1,5 @@
+Tutorial written by NateS
+
 # TWL themes
 TWL stands for Themeable Widget Toolkit. TWL comes with many useful widgets and new widgets are easily created. It has a powerful framework for applying customizable themes to widgets. A theme customizes everything that is drawn for a widget. Creating themes is fundamental to makiing use of TWL in an application.
 
