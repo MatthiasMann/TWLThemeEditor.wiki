@@ -19,6 +19,7 @@ To get started in a new theme, run the Theme Editor and create a new project by 
 The XML theme file is loaded in the XML viewer, which is the upper left pane of the Theme Editor:
 
 ![](https://github.com/MatthiasMann/TWLThemeEditor/blob/master/wiki/defaults.gif)
+
 The first node is named "normal" and is of type "fontDef", which is a font definition. When selected, its parameters are shown in the parameters pane, which is below the XML viewer:
 
 ![](https://github.com/MatthiasMann/TWLThemeEditor/blob/master/wiki/defaults-font.gif)
