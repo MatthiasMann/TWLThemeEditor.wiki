@@ -82,3 +82,22 @@ The Button widget uses a parameter named "font" to display its text, and this pa
 
 The button still doesn't look like a button yet. It needs some graphics. For this tutorial, this graphic will be used to skin various widgets:
 
+![](https://github.com/MatthiasMann/TWLThemeEditor/blob/master/wiki/widgets.png)
+
+Save this file in the theme's project folder. Click the root in the XML viewer, then click the "plus" button and choose "Create new images node". Specify the image and click OK:
+
+![](https://github.com/MatthiasMann/TWLThemeEditor/blob/master/wiki/specify-image.gif)
+
+The PNG image is loaded in the image pane, which is in the upper center of the Theme Editor:
+
+![](https://github.com/MatthiasMann/TWLThemeEditor/blob/master/wiki/widgets-image1.png)
+
+The order of the nodes in the XML viewer is significant. The "button" theme won't be able to use the PNG image node unless the "button" theme comes *after* the PNG image node. Use the "Up" button on the toolbar under the XML viewer to move the PNG image node until it is the first node under the root. If this is not done, it can be very perplexing when images are not being applied.
+
+Next, be sure the PNG image node is selected in the XML viewer, click the "plus" button, and choose "Create new area node". This is used to slice the image up into pieces. Name the area "box". Notice that the image disappears in the image pane when the area node is selected. To fix this, click the "All" button in the image pane. Now click and drag on either the X or Y widget in the image pane to zoom in, and click and drag the image to pan until the border in the upper left is easily visible. The dashed lines show the area node's bounds. Click and drag them to surround the portion of the image that will be used for the button's background:
+
+![](https://github.com/MatthiasMann/TWLThemeEditor/blob/master/wiki/widgets-image3.png)
+
+The dashed lines are somewhat difficult to see in the screenshot. The area's bounds are displayed in the parameters pane and can also be edited there:
+
+![](https://github.com/MatthiasMann/TWLThemeEditor/blob/master/wiki/box-params1.png)
