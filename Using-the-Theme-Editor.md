@@ -273,3 +273,9 @@ For example, the widget needs an image named "background". It looks for an image
 A common problem occurs if the image parameter is given a name. In the previous example, if the image parameter with the wildcard was named "images", then the resulting image reference would have been "images.editfield.background".
 
 When using an image reference without a wildcard, if the image cannot be found, the Theme Editor will highlight the node in the XML viewer in red. When using a wildcard, this can't be done since the wildcard can match any number of images. What a wildcard matches can be seen by clicking the "jump" button next to the image reference field:
+
+![](https://github.com/MatthiasMann/TWLThemeEditor/blob/master/wiki/wildcard.png)
+
+# Horizontal Scrollbar
+
+Add an HScrollbar to the preview pane. The widget pane shows that the widget uses a theme named "hscrollbar", with three themes under that named "leftbutton", "rightbutton", and "thumb". Create these themes:
