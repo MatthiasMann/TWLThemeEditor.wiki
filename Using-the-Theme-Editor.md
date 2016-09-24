@@ -193,3 +193,37 @@ Now the ToggleButton in the preview pane can be clicked and will stay stuck down
 TWL doesn't have a notion of a checkbox. The ToggleButton is identical in every way, it just looks different. Since TWL allows the looks to be completely customized, it is easy to make a ToggleButton look like a checkbox.
 
 Add a new grid node under the PNG image node. Name it "checkbox.background". Set the weights this way:
+
+![](https://github.com/MatthiasMann/TWLThemeEditor/blob/master/wiki/checkbox-weights.png)
+
+Add four area nodes:
+
+
+
+Set the bounds of the areas to:
+1,1,12,12
+31,1,12,12
+1,23,12,12
+31,23,12,12
+
+This maps the grid to the four corners of the border used earlier for buttons.
+
+Add a new area node to the PNG image node. Name it "checkbox.overlay". Set its bounds to the checkmark image:
+
+![](https://github.com/MatthiasMann/TWLThemeEditor/blob/master/wiki/check-params.png)
+
+Set the "If" condition to "selected". Set "Centered" to be pressed. Set "Inset" to -12,0,0,-7.
+
+Create a new theme under the root named "checkbox". Add an image parameter named "background" and set it to "checkbox.background". Add another image parameter named "overlay" and set it to "checkbox.overlay". The overlay parameter is similar to a background, except it is draw on top.
+
+Now add a ToggleButton to the preview pane and change its theme to "checkbox". Clear the text property. Set both the width and height to 24 (this matches the size of the "checkbox" grid). Set the X and Y to 25 so the top of the widget doesn't go outside the preview pane. When the ToggleButton is clicked, the "check" image will be overlayed:
+
+![](https://github.com/MatthiasMann/TWLThemeEditor/blob/master/wiki/widgets-checkbox.png)
+
+# Radio Button
+
+A radio button is really just a checkbox with a different overlay image. Select the "checkbox" theme in the XML viewer and click the "Duplicate" button in the toolbar under the XML viewer. Renamed the new theme to "radiobutton".
+
+Under the PNG image, add a new alias node named "radiobutton.background" and set it to "checkbox.background". Change the "background" image parameter under "radiobutton" to "radiobutton.background". Note the "radiobutton" theme could just as easily used the "checkbox.background" area, but it is cleaner to explicitly define the image for the radio button, should it ever need to be changed in the future.
+
+Under the PNG image, add a new area node named "radiobutton.background" and set its bounds to:
