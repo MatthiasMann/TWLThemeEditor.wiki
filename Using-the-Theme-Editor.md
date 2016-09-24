@@ -101,3 +101,33 @@ Next, be sure the PNG image node is selected in the XML viewer, click the "plus"
 The dashed lines are somewhat difficult to see in the screenshot. The area's bounds are displayed in the parameters pane and can also be edited there:
 
 ![](https://github.com/MatthiasMann/TWLThemeEditor/blob/master/wiki/box-params1.png)
+
+Next, check "No Center" and check both "Split X positions" and "Split Y positions". Click and drag (or double click) the widgets under the checkboxes to get these values:
+
+![](https://github.com/MatthiasMann/TWLThemeEditor/blob/master/wiki/box-params2.png)
+
+The image pane will now look like this:
+
+![](https://github.com/MatthiasMann/TWLThemeEditor/blob/master/wiki/widgets-image4.png)
+
+This cuts the image up into 9 pieces: the four corners, the four images between the corners, and the center. The four images between the corners will be stretched. The center is not used because "No Center" was checked.
+
+To apply the image to the button, select the "button" theme in the XML viewer, click the "plus" button, and choose "Create a new image parameter". Change the name to "background" and set the "Image reference" to "box". The image is now applied to the button:
+
+![](https://github.com/MatthiasMann/TWLThemeEditor/blob/master/wiki/widget-button3.png)
+
+This works because the Button widget looks for a theme parameter named "background" to use for a background image. The "Image reference" points to the area that is named "box".
+
+Select the "button" theme, click the "plus" button, and choose "Create a new border parameter". Change the name to "border". Click and drag the widgets to set "L" (left) and "R" (right) to 10. This gives the button a border, so there is more space around the button text:
+
+![](https://github.com/MatthiasMann/TWLThemeEditor/blob/master/wiki/widget-button4.png)
+
+# Conditional backgrounds
+
+The button should look like it is pressed when the mouse is down. Select the PNG image in the XML viewer, click the "plus" button, and choose "Create a new select node". Change the name to "button.background". The select node allows different nodes to be used based on various condition strings.
+
+Click the "plus" button again and choose "Create a new alias node". For the "Ref" parameter, choose "box". An alias node just points to another node, making it easy to reuse the same node multiple times. Because this alias has no "Condition" set, it will be used if none of the other nodes under the select node have conditions that are met.
+
+Click the "Duplicate" button in the toolbar under the XML viewer, then click the newly duplicated alias node. Set the "Condition" to "If" and type "pressed" in the condition text box. Next, check "Inset" and set "T" (top) and "L" (left) to 2 and "B" (bottom) and "R" (right) to -2. This will shift the image down and to the right 2 pixels.
+
+The XML viewer will now look like this:
