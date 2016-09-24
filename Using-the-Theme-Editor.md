@@ -9,7 +9,11 @@ The tutorial covers how to create themes for all basic TWL widgets. A good porti
 TWL comes with a powerful tool for customizing themes. The tool itself is built with TWL and serves as a great example of the complex user interfaces that are possible. The Theme Editor can be run by clicking the following link:
 
 http://twl.l33tlabs.org/themer/themer.jnlp
+
 To get started in a new theme, run the Theme Editor and create a new project by clicking File -> New Project. This creates three files:
 
 * font_00.png and font.fnt: This is a default font. It can be replaced later using Tools -> Create Font. A font is made up of an image containing all the glyphs and an XML file describing the glyph information (advance, kerning, etc).
 * An XML theme file that contains your theme's information.
+
+# Theme defaults
+The XML theme file is loaded in the XML viewer, which is the upper left pane of the Theme Editor:
