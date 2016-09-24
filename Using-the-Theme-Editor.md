@@ -329,3 +329,25 @@ Change the bakground of the "thumb" theme under "vscrollbar" to "vscrollbar.thum
 # Scrollpane
 
 Add a TextArea to the preview pane. Note in the widget pane that the TextArea is in a Scrollpane. Create the necessary themes for the scroll pane and also a "hasDragButton" boolean parameter:
+
+![](https://github.com/MatthiasMann/TWLThemeEditor/blob/master/wiki/scrollpane/scrollpane-themes.png)
+
+Change the "hscrollbar" under "scrollpane" to inherit from "hscrollbar". Change the "vscrollbar" under "scrollpane" to inherit from "vscrollbar".
+
+Nothing appears in the preview pane yet. Create a theme named "textarea". We will finish themeing TextArea later, but this is enough to make the scrollbar visible:
+
+![](https://github.com/MatthiasMann/TWLThemeEditor/blob/master/wiki/scrollpane/widget-scrollpane.png)
+
+In the widget property pane, change the "fixed" setting on the Scrollpane to see either the horizontal or vertical scrollbar, or choose "none" for both. Adjust the width and height of the Scrollpane to see how the scrollbars react.
+
+If "hasDragButton" is checked, when both scrollbars appear, the space in the lower right corner, between the scrollbars, can be clicked and dragged. To see the drag button, create a theme named "dragButton" under "scrollpane" and have it inherit from "button". Set the Scrollpane "fixed" property to "none" and click the "Adjust Size" button to get the Scrollpane to redraw with the drag button visible:
+
+![](https://github.com/MatthiasMann/TWLThemeEditor/blob/master/wiki/scrollpane/widget-scrollpane-drag.png)
+
+#  TextArea
+
+The TextArea is an advanced widget. It can simply display text with wrapping, but it also has limited support for HTML and CSS. It supports embedded images, bullet points, hyperlinks, multiple fonts, block text, embedded widgets, and floating elements. A <a href="http://twl.l33tlabs.org/demo/textdemo.jnlp">demo application</a> is available. Be sure to click the "Table Demo" link and then click the image. The HTML files used by the demo can be seen <a href="http://hg.l33tlabs.org/twlexamples/file/tip/src/textarea/">here</a>.
+
+Add a "parameter map" parameter named "fonts" to the "textarea" theme. Select "fonts" and add a font parameter named "default" and set it to "normal". This is the font used by the TextArea if a font is not specified. Fonts can be specified using CSS. Eg, if "fonts" has a font parameter named "big", then in the TextArea `"<div style='font-family:big'>...</div>"` can be used.
+
+Add a "parameter map" parameter named "images" to the "textarea" theme. Images can be specified using an IMG tag. Eg, if "images" has an image parameter named "house" then in the TextArea `"<img src='house'>"` could be used.
