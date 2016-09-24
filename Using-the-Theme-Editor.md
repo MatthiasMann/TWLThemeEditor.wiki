@@ -227,3 +227,21 @@ A radio button is really just a checkbox with a different overlay image. Select 
 Under the PNG image, add a new alias node named "radiobutton.background" and set it to "checkbox.background". Change the "background" image parameter under "radiobutton" to "radiobutton.background". Note the "radiobutton" theme could just as easily used the "checkbox.background" area, but it is cleaner to explicitly define the image for the radio button, should it ever need to be changed in the future.
 
 Under the PNG image, add a new area node named "radiobutton.background" and set its bounds to:
+
+IMG NOT AVAILABLE
+
+Set the "If" condition to "selected". Set "Centered" to be pressed.
+
+Change the "overlay" image parameter under "radiobutton" to "radiobutton.overlay". The radio button will now look like this when selected:
+
+IMG NOT AVAILABLE
+
+# EditField
+
+In TWL, the EditField widget provides a box for entering text.
+
+Under the PNG image node, add a new alias node named "editfield.background" and set it to "box". Create a new theme named "editfield". Add a "background" image parameter and set it to "editfield.background". Add a "border" parameter and set it to 0,10,0,10.
+
+Now create another theme under the "editfield" theme named "renderer". This is needed because internally the EditField uses a child widget to render the text so that the text can be clipped if it is longer than the EditField. Because the "renderer" theme is used to render the text, it determines the font that is used, not the "editfield" theme.
+
+Add an EditField to the preview pane. Click in it and type some text. Its width can also be set so the text is not clipped:
