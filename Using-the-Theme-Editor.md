@@ -375,3 +375,25 @@ If desired, the "display" theme can be given a border parameter so the text is n
 # Combobox
 
 Add a ComboBox to the preview pane. Create a new theme named "combobox" and have it inherit from "panel". Under "combobox", create a new theme named "display" and have it inherit from "label". Also under "combobox", create a new theme named "display" and have it inherit from "button". The ComboBox should now be visible:
+
+![](https://github.com/MatthiasMann/TWLThemeEditor/blob/master/wiki/combobox/widget-combobox1.png)
+
+The "combobox" theme is for the entire ComboBox widget. The "display" theme is for the left part of the widget that displays the currently selected item. The "button" theme is for the right part of the widget, which typically looks like a button for opening the ComboBox.
+
+Currently nothing is drawn when the ComboBox is clicked. Under the root, create a new theme named "comboboxPopup". Under that, create a new theme named "listbox" and have it inherit from "listbox". The popup should now appear:
+
+![](https://github.com/MatthiasMann/TWLThemeEditor/blob/master/wiki/combobox/widget-combobox2.png)
+
+To fix the selected text from being drawn too close to the edge, add a border parameter named "border" to the "display" theme under "combobox". Set the border to 0,10,0,0.
+
+Select the PNG image and add an area node named "combobox.button.overlay". Check "Centered" and set the area bounds like this:
+
+![](https://github.com/MatthiasMann/TWLThemeEditor/blob/master/wiki/combobox/combobox-params.png)
+
+Now add an images node to the "button" theme under "combobox" and name it "overlay". The result:
+
+![](https://github.com/MatthiasMann/TWLThemeEditor/blob/master/wiki/combobox/widget-combobox3.png)
+
+# Focus Rectangle
+
+Most GUIs have use a dotted rectangle to indicate when a widget has keyboard focus. Implementing this in TWL is slightly more advanced than what has been done so far. Begin by creating a grid node named "dotted box" under the PNG image. The grid will have 3 columns and 3 rows. Add an area for each cell, except for the center add an alias set to "none":
