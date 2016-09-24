@@ -61,3 +61,24 @@ This shows everything about the widget: what theme is applied, the text the widg
 # Button
 
 Click Widgets -> Built-in Widgets -> Button. This displays the Button widget in the preview pane:
+
+![](https://github.com/MatthiasMann/TWLThemeEditor/blob/master/wiki/widget-button1.gif)
+
+Nothing is displayed because by default the Button widget uses a theme named "button", which has not been defined. To do this, click the root in the XML viewer, then click the "plus" button which is in the toolbar under the XML viewer:
+
+![](https://github.com/MatthiasMann/TWLThemeEditor/blob/master/wiki/create-theme.gif)
+
+Choose "Create a new theme node", then name the new node "button". Be sure to press enter or click the checkbox next to the typed name so it will be applied. Once the theme is named "button", the preview pane will redraw the Button widget:
+
+![](https://github.com/MatthiasMann/TWLThemeEditor/blob/master/wiki/widget-button2.gif)
+
+The button text can now be seen because the "button" theme by default inherits from the "-defaults" theme:
+
+![](https://github.com/MatthiasMann/TWLThemeEditor/blob/master/wiki/button-defaults.gif)
+
+The Button widget uses a parameter named "font" to display its text, and this parameter is provided by the "-defaults" theme.
+
+# Backgrounds
+
+The button still doesn't look like a button yet. It needs some graphics. For this tutorial, this graphic will be used to skin various widgets:
+
