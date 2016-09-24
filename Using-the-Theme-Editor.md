@@ -29,3 +29,35 @@ The name is an identifier that can be used to reference the font definition in o
 Under the "normal" font definition is a number of "fontParam" nodes. These specify a condition and a font color:
 
 ![](https://github.com/MatthiasMann/TWLThemeEditor/blob/master/wiki/defaults-fontparam.png)
+
+The condition is simply a string that can be set on a widget. The theme can change based on the condition strings. In this case, the font color will change to red if the "error" condition is set on the widget.
+
+Under the "normal" font definition is an node titled "<inputMapDef>", which is an input map definition. This is used to map inputs such as ctrl+C to commands such as "copy". The Theme Editor shows its type as "Unknown", meaning that editing this element is currently not supported. The curious can open the theme XML file in a text editor to see the default input map, otherwise just ignore it for now.
+
+Next, there is a theme node named "-defaults". Themes can inherit from other themes, and the "-defaults" theme is intended to provide defaults for many common theme parameters. A common TWL convetion is to start theme names with "-" if they are "abstract" (intended to be extended and not used directly). Click each node to see its values. Most nodes are not very interesting at this point, but do notice that the "font" node has a value of "normal". This references the font definition described above.
+
+The last node in the XML viewer is named "label". This is where things begin to get interesting. TWL has a Label widget that is used to display text. By default, the Label widget has a theme of "label". This means TWL will look for a theme with this name and use those parameters for rendering the Label. There are no parameters under the "label" theme, because the Label widget is very simple and only needs a few parameters. Clicking the "label" theme shows it inherits from the "-defaults" theme.
+
+# Widget preview
+
+The Theme Editor has the ability to render a GUI, allowing the theme to be visualized as it is built. Click Widgets -> Built-in Widgets -> Label. A Label widget will appear in the preview pane, which is the black pane in lower center of the Theme Editor:
+
+IMG
+
+To prove this Label is using the theme, go ahead and change the font color for the "normal" font definition. The Label widget will change in real time.
+
+Widgets are shown in the widget pane, which is in the upper right of the Theme Editor. The widget's name is colored red when the theme cannot be found. The name is colored orange when the theme is found, but some theme parameters could not be found. Hover the mouse over than name to see which parameters are missing:
+
+IMG
+
+Note that because the "-defaults" theme provides defaults for many parameters (such as "background"), those parameters won't show up in the list of parameters that could not be found.
+
+Widgets in the preview pane can be inspected by selecting them in the widget pane. Alternatively, the magnifying glass icon can be dragged and dropped on a widget in the preview pane. The chosen widget's properties are shown in the widget property pane, which is in the bottom right of the Theme Editor:
+
+IMG
+
+This shows everything about the widget: what theme is applied, the text the widget uses, etc. The properties can be modified to see how the theme reacts.
+
+# Button
+
+Click Widgets -> Built-in Widgets -> Button. This displays the Button widget in the preview pane:
