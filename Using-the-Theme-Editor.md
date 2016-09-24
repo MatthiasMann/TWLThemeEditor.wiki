@@ -351,3 +351,7 @@ The TextArea is an advanced widget. It can simply display text with wrapping, bu
 Add a "parameter map" parameter named "fonts" to the "textarea" theme. Select "fonts" and add a font parameter named "default" and set it to "normal". This is the font used by the TextArea if a font is not specified. Fonts can be specified using CSS. Eg, if "fonts" has a font parameter named "big", then in the TextArea `"<div style='font-family:big'>...</div>"` can be used.
 
 Add a "parameter map" parameter named "images" to the "textarea" theme. Images can be specified using an IMG tag. Eg, if "images" has an image parameter named "house" then in the TextArea `"<img src='house'>"` could be used.
+
+# ListBox
+
+Add a ListBox to the preview pane. Create a new theme named "listbox". Add an image parameter named "background" and set it to "panel-blue". Under "listbox", creeate a new theme named "display" and have it inherit from "label". The "display" theme determines how the items in the ListBox are drawn:
